@@ -1,12 +1,15 @@
 import React from 'react';
 import Button from '../components/Button';
 import { ArrowRight, Users, BookOpen, Star } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section id="home" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-brand-light">
       {/* Background Gradient Elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-pink/20 blur-[100px] animate-pulse"></div>
         <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-brand-purple/20 blur-[120px] animate-pulse" style={{ animationDelay: '2s' }}></div>
       </div>
@@ -32,10 +35,10 @@ const Hero = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button variant="primary" className="flex items-center justify-center gap-2 group">
+              <Button variant="primary" className="flex items-center justify-center gap-2 group" onClick={() => navigate('/signup')}>
                 Start Learning <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </Button>
-              <Button variant="secondary">
+              <Button variant="secondary" onClick={() => navigate('/signup')}>
                 Become a Mentor
               </Button>
             </div>

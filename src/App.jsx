@@ -1,23 +1,22 @@
 import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './sections/Hero';
-import Features from './sections/Features';
-import About from './sections/About';
-import Testimonials from './sections/Testimonials';
-import Footer from './sections/Footer';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Otp from './pages/Otp';
+import ProfileSetup from './pages/ProfileSetup';
 
 function App() {
   return (
-    <div className="min-h-screen font-sans scroll-smooth">
-      <Navbar />
-      <main>
-        <Hero />
-        <Features />
-        <About />
-        <Testimonials />
-      </main>
-      <Footer />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+        <Route path="/verify-otp" element={<Otp />} />
+        <Route path="/profile-setup" element={<ProfileSetup />} />
+      </Routes>
+    </Router>
   );
 }
 
