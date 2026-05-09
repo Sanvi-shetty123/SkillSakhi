@@ -15,33 +15,34 @@ const About = () => {
           <div className="order-2 lg:order-1 relative">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-4 pt-12">
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 transform hover:-translate-y-2 transition-transform">
-                  <div className="bg-brand-purple/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-brand-purple">
+                <div className="glass-card rounded-3xl p-6 transform hover:-translate-y-2 transition-all duration-500 hover:shadow-glow-purple">
+                  <div className="bg-brand-purple/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-brand-purple shadow-sm">
                     <Target size={24} />
                   </div>
-                  <h4 className="font-bold text-gray-900 mb-2">Our Mission</h4>
-                  <p className="text-sm text-gray-500">To create a world where every woman has access to the skills she needs.</p>
+                  <h4 className="font-extrabold text-gray-900 mb-2">Our Mission</h4>
+                  <p className="text-sm text-gray-600 font-medium leading-relaxed">To create a world where every woman has access to the skills she needs.</p>
                 </div>
-                <div className="bg-gradient-to-br from-brand-purple to-brand-pink rounded-3xl p-6 shadow-lg text-white transform hover:-translate-y-2 transition-transform">
-                  <h4 className="font-bold text-2xl mb-1">100%</h4>
-                  <p className="text-sm text-white/80">Women Led</p>
+                <div className="bg-gradient-to-br from-brand-purple to-brand-pink rounded-3xl p-6 shadow-glow-pink text-white transform hover:-translate-y-2 transition-all duration-500 relative overflow-hidden">
+                  <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/20 rounded-full blur-xl"></div>
+                  <h4 className="font-extrabold text-3xl mb-1 relative z-10">100%</h4>
+                  <p className="text-sm text-white/90 font-medium relative z-10">Women Led</p>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 transform hover:-translate-y-2 transition-transform">
-                  <div className="bg-brand-pink/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-brand-pink">
+                <div className="glass-card rounded-3xl p-6 transform hover:-translate-y-2 transition-all duration-500 hover:shadow-glow-pink">
+                  <div className="bg-brand-pink/10 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-brand-pink shadow-sm">
                     <TrendingUp size={24} />
                   </div>
-                  <h4 className="font-bold text-gray-900 mb-2">Our Vision</h4>
-                  <p className="text-sm text-gray-500">Bridging the gender gap in tech, business, and leadership globally.</p>
+                  <h4 className="font-extrabold text-gray-900 mb-2">Our Vision</h4>
+                  <p className="text-sm text-gray-600 font-medium leading-relaxed">Bridging the gender gap in tech, business, and leadership globally.</p>
                 </div>
-                <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-100 transform hover:-translate-y-2 transition-transform">
-                  <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-orange-500">
+                <div className="glass-card rounded-3xl p-6 transform hover:-translate-y-2 transition-all duration-500 hover:shadow-lg">
+                  <div className="bg-orange-100 w-12 h-12 rounded-full flex items-center justify-center mb-4 text-orange-500 shadow-sm">
                     <Users size={24} />
                   </div>
-                  <h4 className="font-bold text-gray-900 mb-2">Community</h4>
-                  <p className="text-sm text-gray-500">A strong sisterhood supporting each other unconditionally.</p>
+                  <h4 className="font-extrabold text-gray-900 mb-2">Community</h4>
+                  <p className="text-sm text-gray-600 font-medium leading-relaxed">A strong sisterhood supporting each other unconditionally.</p>
                 </div>
               </div>
             </div>

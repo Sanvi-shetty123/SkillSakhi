@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Twitter, Linkedin, Instagram, Mail } from 'lucide-react';
+import { Sparkles, Mail } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -19,17 +19,6 @@ const Footer = () => {
             <p className="text-gray-400 mb-6 leading-relaxed">
               Empowering women through skill exchange. Learn, teach, and grow together in a safe and supportive community.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-pink transition-colors">
-                <Twitter size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-pink transition-colors">
-                <Linkedin size={18} />
-              </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-pink transition-colors">
-                <Instagram size={18} />
-              </a>
-            </div>
           </div>
 
           {/* Links */}
@@ -60,14 +49,14 @@ const Footer = () => {
             <form className="flex flex-col gap-3">
               <div className="relative">
                 <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input 
-                  type="email" 
-                  placeholder="Enter your email" 
+                <input
+                  type="email"
+                  placeholder="Enter your email"
                   className="w-full bg-white/10 border border-white/20 rounded-lg py-3 pl-10 pr-4 text-white placeholder:text-gray-500 focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition-all"
                 />
               </div>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="w-full bg-gradient-to-r from-brand-purple to-brand-pink py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity"
               >
                 Subscribe

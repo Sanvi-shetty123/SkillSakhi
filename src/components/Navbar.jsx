@@ -22,13 +22,13 @@ const Navbar = () => {
   ];
 
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-3' : 'bg-transparent py-5'}`}>
+    <header className={`fixed top-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'glass py-3' : 'bg-transparent py-6'}`}>
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <a href="#" className="flex items-center gap-2 group">
-          <div className="bg-gradient-to-tr from-brand-purple to-brand-pink p-2 rounded-xl text-white transform group-hover:rotate-12 transition-transform">
+        <a href="#" className="flex items-center gap-3 group">
+          <div className="bg-gradient-to-tr from-brand-purple to-brand-pink p-2.5 rounded-xl text-white transform group-hover:rotate-12 group-hover:scale-110 transition-all shadow-glow-pink">
             <Sparkles size={24} />
           </div>
-          <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-purple to-brand-pink">
+          <span className="text-2xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brand-purple to-brand-pink">
             SkillSakhi
           </span>
         </a>

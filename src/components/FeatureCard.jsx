@@ -8,11 +8,11 @@ const FeatureCard = ({ icon: Icon, title, description, color = "purple" }) => {
   };
 
   return (
-    <div className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 group">
-      <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 group-hover:-rotate-3 ${colors[color] || colors.purple}`}>
+    <div className="glass-card rounded-2xl p-8 transition-all duration-500 group">
+      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:-rotate-6 group-hover:shadow-lg ${colors[color] || colors.purple}`}>
         <Icon size={28} />
       </div>
-      <h3 className="text-xl font-bold text-gray-900 mb-3">{title}</h3>
+      <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-brand-purple transition-colors">{title}</h3>
       <p className="text-gray-600 leading-relaxed">
         {description}
       </p>

@@ -41,50 +41,50 @@ const Hero = () => {
             </div>
 
             {/* Social Proof */}
-            <div className="mt-10 flex items-center justify-center lg:justify-start gap-4">
+            <div className="mt-12 flex items-center justify-center lg:justify-start gap-4 bg-white/50 backdrop-blur-sm p-3 rounded-full border border-white inline-flex shadow-sm">
               <div className="flex -space-x-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-tr from-gray-200 to-gray-300 flex items-center justify-center text-xs font-bold text-gray-500 z-10" style={{ zIndex: 10 - i }}>
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-tr from-gray-200 to-gray-300 flex items-center justify-center text-xs font-bold text-gray-500 z-10 hover:-translate-y-1 transition-transform" style={{ zIndex: 10 - i }}>
                     W{i}
                   </div>
                 ))}
               </div>
-              <div className="text-sm text-gray-600 font-medium">
-                <span className="text-brand-purple font-bold">10,000+</span> women joined
+              <div className="text-sm text-gray-700 font-medium pr-3">
+                <span className="text-brand-purple font-extrabold text-base">10,000+</span> women joined
               </div>
             </div>
           </div>
 
           {/* Hero Image/Illustration (Dummy Structure) */}
-          <div className="relative mt-12 lg:mt-0 lg:ml-10">
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl bg-gradient-to-br from-brand-purple/5 to-brand-pink/5 border border-white/50 glass">
+          <div className="relative mt-16 lg:mt-0 lg:ml-10">
+            <div className="relative rounded-[2rem] overflow-hidden aspect-[4/3] shadow-2xl bg-gradient-to-br from-brand-purple/5 to-brand-pink/5 border border-white glass">
               {/* Dummy Abstract Content to represent an image */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center p-8">
-                  <div className="w-24 h-24 mx-auto bg-gradient-to-tr from-brand-purple to-brand-pink rounded-full blur-xl opacity-60 animate-pulse mb-4"></div>
-                  <h3 className="text-2xl font-bold text-gray-800 mb-2">SkillSakhi Platform</h3>
-                  <p className="text-gray-500">Interactive Learning Dashboard Preview</p>
+                <div className="text-center p-8 animate-float">
+                  <div className="w-32 h-32 mx-auto bg-gradient-to-tr from-brand-purple to-brand-pink rounded-full blur-2xl opacity-60 animate-pulse mb-6 shadow-glow-pink"></div>
+                  <h3 className="text-3xl font-extrabold text-gray-800 mb-3 tracking-tight">SkillSakhi Platform</h3>
+                  <p className="text-gray-500 font-medium">Interactive Learning Dashboard Preview</p>
                 </div>
               </div>
               
               {/* Floating Elements */}
-              <div className="absolute top-10 -left-6 glass p-4 rounded-xl flex items-center gap-3 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                <div className="bg-brand-pink/10 p-2 rounded-lg text-brand-pink">
+              <div className="absolute top-10 -left-8 glass-card p-4 rounded-2xl flex items-center gap-4 animate-float" style={{ animationDelay: '0.5s' }}>
+                <div className="bg-brand-pink/15 p-3 rounded-xl text-brand-pink">
                   <BookOpen size={24} />
                 </div>
                 <div>
-                  <div className="font-bold text-gray-800">500+</div>
-                  <div className="text-xs text-gray-500">Active Courses</div>
+                  <div className="font-extrabold text-gray-900 text-lg">500+</div>
+                  <div className="text-xs text-gray-500 font-medium uppercase tracking-wider">Active Courses</div>
                 </div>
               </div>
 
-              <div className="absolute bottom-10 -right-6 glass p-4 rounded-xl flex items-center gap-3 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
-                <div className="bg-brand-purple/10 p-2 rounded-lg text-brand-purple">
+              <div className="absolute bottom-10 -right-8 glass-card p-4 rounded-2xl flex items-center gap-4 animate-float" style={{ animationDelay: '1.2s' }}>
+                <div className="bg-brand-purple/15 p-3 rounded-xl text-brand-purple">
                   <Users size={24} />
                 </div>
                 <div>
-                  <div className="font-bold text-gray-800">Community</div>
-                  <div className="text-xs text-gray-500">Daily Mentorship</div>
+                  <div className="font-extrabold text-gray-900 text-lg">Community</div>
+                  <div className="text-xs text-gray-500 font-medium uppercase tracking-wider">Daily Mentorship</div>
                 </div>
               </div>
             </div>

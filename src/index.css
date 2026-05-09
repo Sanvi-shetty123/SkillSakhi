@@ -1,13 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply antialiased text-gray-800 bg-white;
+    @apply antialiased text-gray-800 bg-[#FAFAFA];
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
 }
 
-.glass {
-  @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-sm;
+  }
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-lg border border-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(107,33,168,0.1)];
+  }
 }
