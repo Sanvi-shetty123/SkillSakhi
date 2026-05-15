@@ -3,13 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import Input from '../components/Input';
 import Button from '../components/Button';
-import { Camera, X } from 'lucide-react';
+import { X } from 'lucide-react';
+import { auth, db } from "../firebase";
+import { doc, setDoc } from "firebase/firestore";
 
 const ProfileSetup = () => {
   const navigate = useNavigate();
   const [skills, setSkills] = useState(['Marketing', 'React']);
   const [skillInput, setSkillInput] = useState('');
-  
+  const [name, setName] = useState("");
+  const [bio, setBio] = useState("");
+  const [experience, setExperience] = useState("");
   const handleAddSkill = (e) => {
     if (e.key === 'Enter' && skillInput.trim() !== '') {
       e.preventDefault();
@@ -24,33 +28,58 @@ const ProfileSetup = () => {
     setSkills(skills.filter(s => s !== skillToRemove));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+
     e.preventDefault();
-    navigate('/'); // Simulate successful setup and go home
+
+    try {
+
+      const user = auth.currentUser;
+
+      if (!user) {
+        alert("User not logged in");
+        return;
+      }
+
+      await setDoc(
+        doc(db, "users", user.uid),
+        {
+          bio,
+          experience,
+          "skills-teach": skills
+        },
+        { merge: true }
+      );
+
+      console.log("Profile updated successfully");
+
+      navigate("/dashboard");
+
+    } catch (err) {
+
+      console.log("PROFILE ERROR:", err);
+
+      alert(err.message);
+    }
   };
 
   return (
-    <AuthLayout 
-      title="Complete Your Profile" 
+    <AuthLayout
+      title="Complete Your Profile"
       subtitle="Let others know more about you."
     >
       <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-        
-        {/* Profile Image Upload Placeholder */}
-        <div className="flex flex-col items-center gap-3">
-          <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-brand-purple/10 to-brand-pink/10 border-2 border-dashed border-brand-purple/30 flex items-center justify-center group hover:border-brand-purple transition-colors cursor-pointer">
-            <Camera size={32} className="text-gray-400 group-hover:text-brand-purple transition-colors" />
-            <div className="absolute inset-0 bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <span className="text-white text-xs font-bold">Upload</span>
-            </div>
-          </div>
-          <span className="text-sm font-medium text-gray-500">Profile Photo</span>
-        </div>
 
         {/* Experience Dropdown */}
         <div className="flex flex-col gap-1.5 w-full">
           <label className="text-sm font-semibold text-gray-700 ml-1">Experience Level</label>
-          <select className="w-full bg-white/50 backdrop-blur-sm border border-gray-200 focus:border-brand-purple focus:ring-brand-purple/20 rounded-xl py-3 px-4 text-gray-800 focus:outline-none focus:ring-4 transition-all duration-300 shadow-sm appearance-none cursor-pointer">
+          <select
+            value={experience}
+            onChange={(e) =>
+              setExperience(e.target.value)
+            }
+            className="w-full bg-white/50 backdrop-blur-sm border border-gray-200 focus:border-brand-purple focus:ring-brand-purple/20 rounded-xl py-3 px-4 text-gray-800 focus:outline-none focus:ring-4 transition-all duration-300 shadow-sm appearance-none cursor-pointer"
+          >
             <option value="" disabled selected>Select your level</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
@@ -70,8 +99,8 @@ const ProfileSetup = () => {
                 </button>
               </span>
             ))}
-            <input 
-              type="text" 
+            <input
+              type="text"
               className="flex-1 min-w-[120px] bg-transparent outline-none text-gray-800 placeholder:text-gray-400 text-sm"
               placeholder="Type & press Enter..."
               value={skillInput}
@@ -84,8 +113,12 @@ const ProfileSetup = () => {
         {/* Bio */}
         <div className="flex flex-col gap-1.5 w-full">
           <label className="text-sm font-semibold text-gray-700 ml-1">Short Bio</label>
-          <textarea 
+          <textarea
             rows="3"
+            value={bio}
+            onChange={(e) =>
+              setBio(e.target.value)
+            }
             placeholder="Tell us a bit about your journey..."
             className="w-full bg-white/50 backdrop-blur-sm border border-gray-200 focus:border-brand-purple focus:ring-brand-purple/20 rounded-xl py-3 px-4 text-gray-800 placeholder:text-gray-400 focus:outline-none focus:ring-4 transition-all duration-300 shadow-sm resize-none"
           ></textarea>

@@ -2,13 +2,16 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import Button from '../components/Button';
+import { auth, db } from '../firebase';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+
 
 const Otp = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const phone = location.state?.phone || 'your phone number';
-  const isNewUser = location.state?.isNewUser || false;
-  
+
+
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [error, setError] = useState('');
   const inputRefs = useRef([]);
@@ -22,7 +25,7 @@ const Otp = () => {
   const handleChange = (index, e) => {
     const value = e.target.value;
     if (isNaN(value)) return;
-    
+
     const newOtp = [...otp];
     // Allow only one character
     newOtp[index] = value.substring(value.length - 1);
@@ -41,26 +44,55 @@ const Otp = () => {
     }
   };
 
-  const handleVerify = (e) => {
+  const handleVerify = async (e) => {
     e.preventDefault();
-    const otpValue = otp.join('');
-    if (otpValue.length < 6) {
-      setError('Please enter the full 6-digit OTP.');
+
+    const code = otp.join("");
+
+    if (code.length < 6) {
+      setError("Enter full OTP");
       return;
     }
-    
-    setError('');
-    // Simulate verification
-    if (isNewUser) {
-      navigate('/profile-setup');
-    } else {
-      navigate('/'); // Go home or dashboard for existing user
+
+    try {
+      const result = await window.confirmationResult.confirm(code);
+      const user = result.user;
+
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+
+      if (!snap.exists()) {
+        await setDoc(userRef, {
+          uid: user.uid,
+          name: location.state?.name || "",
+          phone: user.phoneNumber,
+          role: "user",
+          status: "active",
+          points: 0,
+          "skills-teach": location.state?.teachSkills
+            ? location.state.teachSkills.split(",")
+            : [],
+          "skills-learn": location.state?.learnSkills
+            ? location.state.learnSkills.split(",")
+            : []
+        });
+
+        // 🔥 CHANGE HERE (IMPORTANT)
+        navigate('/profile-setup');
+
+      } else {
+        navigate('/dashboard');
+      }
+
+    } catch (err) {
+      console.log("FULL OTP ERROR:", err);
+      alert(err.message);
     }
   };
 
   return (
-    <AuthLayout 
-      title="Verify Your Phone" 
+    <AuthLayout
+      title="Verify Your Phone"
       subtitle={`We've sent a 6-digit code to ${phone}`}
     >
       <form onSubmit={handleVerify} className="flex flex-col gap-6">
@@ -79,7 +111,7 @@ const Otp = () => {
             />
           ))}
         </div>
-        
+
         {error && (
           <p className="text-red-500 text-sm font-medium text-center animate-fade-in-up">{error}</p>
         )}

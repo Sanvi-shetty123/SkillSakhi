@@ -6,10 +6,15 @@ import About from '../sections/About';
 import Testimonials from '../sections/Testimonials';
 import Footer from '../sections/Footer';
 
+
 const Home = () => {
+
   return (
+
     <div className="min-h-screen font-sans scroll-smooth">
+
       <Navbar />
+
       <main>
         <Hero />
         <Features />
